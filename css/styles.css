@@ -781,9 +781,9 @@ h3 {
   height: auto;
   justify-self: center;
   object-fit: contain;
-  -webkit-mask-image: radial-gradient(ellipse 82% 94% at 50% 46%, #000 64%, rgb(0 0 0 / 78%) 80%, transparent 100%);
-  mask-image: radial-gradient(ellipse 82% 94% at 50% 46%, #000 64%, rgb(0 0 0 / 78%) 80%, transparent 100%);
-  filter: drop-shadow(0 0.75rem 1.75rem rgb(0 0 0 / 28%));
+  /* Fade the cut-off bottom into the page canvas (white in light, black in dark). */
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 98%);
+  mask-image: linear-gradient(to bottom, #000 62%, transparent 98%);
 }
 
 .intro .intro-copy {
@@ -928,21 +928,6 @@ h3 {
     linear-gradient(to top, var(--main-canvas), transparent) bottom / 100% var(--edge-fade) no-repeat,
     linear-gradient(to right, var(--main-canvas), transparent) left / var(--edge-fade) 100% no-repeat,
     linear-gradient(to left, var(--main-canvas), transparent) right / var(--edge-fade) 100% no-repeat;
-}
-
-/* Remove only the light-theme portrait halo; preserve its dark-mode blend. */
-:root[data-theme="light"] .hero-portrait {
-  -webkit-mask-image: none;
-  mask-image: none;
-  filter: none;
-}
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) .hero-portrait {
-    -webkit-mask-image: none;
-    mask-image: none;
-    filter: none;
-  }
 }
 
 /* Match the mobile wordmark to the desktop blue gradient. */
