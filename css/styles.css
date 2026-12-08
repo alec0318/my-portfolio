@@ -795,18 +795,6 @@ h3 {
   color: #ffffff;
 }
 
-.linkedin-placeholder {
-  display: grid;
-  justify-items: center;
-  gap: 0.3rem;
-}
-
-.link-note {
-  color: var(--color-muted);
-  font-size: 0.8rem;
-  line-height: 1.2;
-}
-
 .button-github {
   border-color: #303744;
   background: #303744;
