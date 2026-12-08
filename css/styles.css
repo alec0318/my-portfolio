@@ -403,7 +403,7 @@ h3 {
 
 .intro-copy,
 .about > p,
-.project-card > p:last-child,
+.project-card > p:not(.project-status),
 .contact > p {
   max-width: 62ch;
   color: var(--color-muted);
@@ -464,6 +464,18 @@ h3 {
 
 .project-card > p:last-child {
   margin-bottom: 0;
+}
+
+.project-card + .project-card {
+  margin-top: 1rem;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.25rem;
+  margin-top: 1rem;
+  font-weight: 700;
 }
 
 .email-link,
