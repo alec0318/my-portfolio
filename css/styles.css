@@ -79,6 +79,43 @@ summary:focus-visible {
   border-radius: 0.25rem;
 }
 
+/* Visually hidden until reached with the keyboard. Clipped in place (no off-screen
+   offset), so a shrinking mobile browser bar can never reveal it while scrolling. */
+.skip-link {
+  position: fixed;
+  z-index: 40;
+  top: 0.75rem;
+  left: 0.75rem;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus-visible {
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0.65rem 0.9rem;
+  overflow: visible;
+  clip: auto;
+  clip-path: none;
+}
+
+#main-content:focus {
+  outline: none;
+}
+
 .site-shell {
   position: relative;
   min-height: 100vh;
