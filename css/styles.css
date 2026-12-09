@@ -723,7 +723,7 @@ h3 {
 
 .intro-heading-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(8rem, 13rem);
+  grid-template-columns: minmax(0, 1fr) minmax(8rem, 17rem);
   align-items: center;
   gap: clamp(1rem, 3vw, 2rem);
   margin-block-start: 0.2rem;
@@ -777,10 +777,13 @@ h3 {
 .hero-portrait {
   display: block;
   width: 100%;
-  max-width: 13rem;
+  max-width: 17rem;
   height: auto;
   justify-self: center;
-  object-fit: contain;
+  /* The photo has empty transparent space above the head: trim it visually, keep the bottom. */
+  aspect-ratio: 756 / 1014;
+  object-fit: cover;
+  object-position: 50% 100%;
   /* Fade the cut-off bottom into the page canvas (white in light, black in dark). */
   -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 98%);
   mask-image: linear-gradient(to bottom, #000 62%, transparent 98%);
@@ -804,7 +807,7 @@ h3 {
   }
 
   .hero-portrait {
-    width: min(64%, 13rem);
+    width: min(80%, 17rem);
   }
 }
 
@@ -814,7 +817,7 @@ h3 {
   }
 
   .hero-portrait {
-    width: min(70%, 12rem);
+    width: min(86%, 15rem);
   }
 }
 
